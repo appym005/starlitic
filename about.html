@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Starlitic Studio - About</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#665200",
+                        "surface-container-highest": "#28283e",
+                        "surface-bright": "#1a1a2e",
+                        "on-tertiary": "#1a1000",
+                        "outline-variant": "#302840",
+                        "on-secondary-container": "#c0fff4",
+                        "outline": "#5a5068",
+                        "background": "#0a0a12",
+                        "surface-dim": "#0f0f1a",
+                        "error-container": "#3d0f0f",
+                        "on-surface-variant": "#a098b0",
+                        "secondary-fixed": "#c0fff4",
+                        "inverse-surface": "#e8e0f0",
+                        "surface-container": "#141422",
+                        "tertiary": "#ffe04a",
+                        "surface-container-lowest": "#0a0a12",
+                        "primary-container": "#b3004e",
+                        "surface-variant": "#1e1e30",
+                        "on-primary": "#1a0010",
+                        "primary-fixed-dim": "#ff80aa",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-on-surface": "#0a0a12",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "primary-fixed": "#ffe0ec",
+                        "on-primary-container": "#ffe0ec",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "surface-tint": "#ff2d78",
+                        "on-surface": "#e8e0f0",
+                        "inverse-primary": "#8c0038",
+                        "tertiary-fixed": "#fff0c0",
+                        "on-primary-fixed": "#3d0020",
+                        "on-error": "#1a0000",
+                        "on-background": "#e8e0f0",
+                        "surface": "#0f0f1a",
+                        "secondary-container": "#004d3d",
+                        "primary": "#ff2d78",
+                        "surface-container-low": "#111118",
+                        "error": "#ff4444",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "on-tertiary-container": "#fff0c0",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "on-secondary": "#001a1a",
+                        "on-error-container": "#ffa0a0",
+                        "on-secondary-fixed": "#001a1a",
+                        "on-tertiary-fixed": "#1a1000",
+                        "surface-container-high": "#1e1e30",
+                        "secondary": "#00ffcc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "2rem",
+                        "margin-mobile": "1rem",
+                        "section-gap": "4rem",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"],
+                        "button": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+        }
+        
+        .neon-text-glow {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-button {
+            box-shadow: 0 0 0 rgba(255, 45, 120, 0);
+            transition: all 0.3s ease;
+        }
+        
+        .neon-button:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            border-color: rgba(255, 45, 120, 0.8);
+        }
+        
+        .neon-border-card {
+            border: 1px solid rgba(255, 45, 120, 0.3);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.05);
+            background: linear-gradient(to bottom, theme('colors.surface-container-high'), theme('colors.surface-container'));
+        }
+        
+        .neon-border {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+        
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+        }
+        
+        .glass-stroke {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen selection:bg-primary/30 selection:text-primary antialiased flex flex-col relative overflow-x-hidden">
+
+<!-- Navigation Header -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-surface-variant transition-all duration-300" id="navbar">
+    <div class="flex justify-between items-center px-4 md:px-8 max-w-7xl mx-auto h-20">
+        <!-- Logo -->
+        <a class="flex items-center gap-3" href="index.html">
+            <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio Logo" height="36" class="h-9 w-auto invert brightness-0">
+            <span class="font-headline text-2xl font-bold text-primary neon-text-primary tracking-tight">Starlitic Studio</span>
+        </a>
+        
+        <!-- Desktop Links -->
+        <div class="hidden md:flex space-x-8 items-center">
+            <a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="services.html">Services</a>
+            <a class="font-label text-primary font-bold border-b-2 border-primary pb-1 hover:neon-text-primary transition-colors duration-300" href="about.html">About</a>
+            <a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="work.html">Works</a>
+            <a class="bg-surface-variant text-primary font-label px-6 py-2 rounded border border-primary/30 hover:border-primary neon-button transition-all duration-300 flex items-center gap-2" href="contact.html">
+                Start a Project
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+        
+        <!-- Mobile Toggle Button -->
+        <button class="md:hidden text-primary" id="mobile-menu-btn" aria-label="Open Menu">
+            <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-50 bg-background/98 backdrop-blur-lg hidden flex flex-col justify-center items-center space-y-8">
+    <button id="close-mobile-menu" class="absolute top-6 right-6 text-primary" aria-label="Close Menu">
+        <span class="material-symbols-outlined text-3xl">close</span>
+    </button>
+    <a class="font-headline text-2xl text-on-surface hover:text-primary transition-colors" href="services.html">Services</a>
+    <a class="font-headline text-2xl text-on-surface hover:text-primary transition-colors" href="about.html">About</a>
+    <a class="font-headline text-2xl text-on-surface hover:text-primary transition-colors" href="work.html">Works</a>
+    <a class="bg-surface-variant text-primary font-label px-8 py-3 rounded border border-primary/30 hover:border-primary neon-button transition-all duration-300 flex items-center gap-2 text-lg" href="contact.html">
+        Start a Project
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </a>
+</div>
+
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-gutter max-w-7xl mx-auto w-full flex flex-col gap-24 relative z-10">
+    <!-- Mission Hero Section -->
+    <section class="relative min-h-[614px] flex flex-col justify-center items-start gap-8 overflow-hidden mt-12">
+        <!-- Ambient Glow (Preserved for additional depth) -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/5 text-secondary font-label text-xs uppercase tracking-widest mb-4 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            The Studio
+        </div>
+        <h1 class="font-display text-5xl md:text-7xl font-bold text-on-surface leading-tight max-w-4xl relative z-10">
+            Bridging the gap between <span class="text-primary neon-text-glow">technology</span> and raw <span class="text-secondary neon-text-glow">creativity</span>.
+        </h1>
+        <p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed mt-4 relative z-10">
+            We are a collective of digital architects operating in the neon glow of the modern web. We build immersive, high-performance digital experiences for forward-thinking brands.
+        </p>
+    </section>
+
+    <!-- The Studio (Bento Grid) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="col-span-1 md:col-span-2 bg-surface-container rounded-xl p-8 border border-surface-variant hover:neon-border transition-all duration-300 group relative overflow-hidden flex flex-col gap-6">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 group-hover:bg-primary/10 transition-all duration-700"></div>
+            <h2 class="font-headline text-3xl font-bold text-on-surface">Our DNA</h2>
+            <p class="font-body text-on-surface-variant leading-relaxed">
+                Starlitic Studio was founded on the principle that digital presence shouldn't just be functional; it should be visceral. Our team comprises hybrid thinkers—engineers with an eye for aesthetics and designers who understand the metal underlying the machine. We operate at the intersection of stark brutalism and refined cybernetics.
+            </p>
+        </div>
+        <div class="col-span-1 bg-surface-container rounded-xl p-8 border border-surface-variant hover:neon-border-secondary transition-all duration-300 flex flex-col gap-6 justify-center items-center text-center relative overflow-hidden group">
+            <div class="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-screen" data-alt="A macro photography shot of complex, glowing fiber optic cables weaving together in a dark space, illuminated by vibrant hot pink and cyan light, representing connectivity and high-tech expertise in a cyberpunk aesthetic." style="background-image: url('images/Ashu ArtStation/ashutosh-sharma-screenshot042.jpg')"></div>
+            <div class="relative z-10 flex flex-col items-center">
+                <span class="material-symbols-outlined text-5xl text-tertiary mb-4" data-icon="terminal" data-weight="fill" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                <h3 class="font-headline text-xl font-bold text-on-surface mb-2">Technical Mastery</h3>
+                <p class="font-body text-sm text-on-surface-variant">We don't use templates. We write code that performs at the edge of what browsers can handle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Presence -->
+    <section class="flex flex-col gap-8 py-12">
+        <h2 class="font-headline text-3xl md:text-5xl font-bold text-on-surface border-l-4 border-primary pl-4">Global Presence</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Canada -->
+            <div class="bg-surface-container rounded-xl border border-surface-variant hover:neon-border transition-all duration-300 overflow-hidden group">
+                <div class="h-48 relative w-full overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700" data-alt="A sweeping nighttime cityscape of Toronto, Canada, captured with a futuristic, cyberpunk aesthetic. The CN Tower pierces a dark, moody sky, while city streets glow intensely with neon pink and cyan lights, reflecting off sleek glass skyscrapers. High contrast, atmospheric fog." style="background-image: url('images/Ashu ArtStation/Interiors.jpg')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-primary neon-text-glow"></span>
+                        <span class="font-label text-on-surface uppercase tracking-widest text-sm">North America</span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Surrey, British Columbia, Canada</h3>
+                    <p class="font-body text-on-surface-variant">Strategic operations, client relations, and creative direction hub.</p>
+                </div>
+            </div>
+            <!-- India -->
+            <div class="bg-surface-container rounded-xl border border-surface-variant hover:neon-border-secondary transition-all duration-300 overflow-hidden group">
+                <div class="h-48 relative w-full overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700" data-alt="A hyper-modern, neon-lit skyline view of a bustling Indian metropolis at night, styled with cyberpunk undertones. Futuristic architecture blends with intense, localized glowing hot pink and cyan signage. Heavy rain creates reflections on dark surfaces. Cinematic lighting." style="background-image: url('images/Ashu ArtStation/Living Room.jpg')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-secondary neon-text-glow"></span>
+                        <span class="font-label text-on-surface uppercase tracking-widest text-sm">Asia Pacific</span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Lucknow, India</h3>
+                    <p class="font-body text-on-surface-variant">Core engineering, systems architecture, and rapid prototyping facility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities (List linking to Services) -->
+    <section class="py-12 border-t border-outline-variant/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+            <div>
+                <h2 class="font-headline text-3xl font-bold text-on-surface mb-2">Capabilities</h2>
+                <p class="font-body text-on-surface-variant">The tools we use to shape the digital nightscape.</p>
+            </div>
+            <a class="font-label text-secondary hover:text-primary transition-colors flex items-center gap-2 text-sm uppercase tracking-wider" href="services.html">
+                View All Services
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+            <!-- Cap 1 -->
+            <a class="group flex items-center justify-between p-4 rounded-lg hover:bg-surface-container-high transition-colors border border-transparent hover:border-outline-variant" href="services.html">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary group-hover:neon-text-glow transition-all" data-icon="design_services">design_services</span>
+                    <span class="font-headline font-semibold text-on-surface text-lg">Digital Product Design</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0" data-icon="arrow_outward">arrow_outward</span>
+            </a>
+            <!-- Cap 2 -->
+            <a class="group flex items-center justify-between p-4 rounded-lg hover:bg-surface-container-high transition-colors border border-transparent hover:border-outline-variant" href="services.html">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-secondary group-hover:neon-text-glow transition-all" data-icon="code">code</span>
+                    <span class="font-headline font-semibold text-on-surface text-lg">Creative Engineering</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0" data-icon="arrow_outward">arrow_outward</span>
+            </a>
+            <!-- Cap 3 -->
+            <a class="group flex items-center justify-between p-4 rounded-lg hover:bg-surface-container-high transition-colors border border-transparent hover:border-outline-variant" href="services.html">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-tertiary group-hover:neon-text-glow transition-all" data-icon="view_in_ar">view_in_ar</span>
+                    <span class="font-headline font-semibold text-on-surface text-lg">WebGL &amp; 3D Experiences</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary transition-colors opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0" data-icon="arrow_outward">arrow_outward</span>
+            </a>
+            <!-- Cap 4 -->
+            <a class="group flex items-center justify-between p-4 rounded-lg hover:bg-surface-container-high transition-colors border border-transparent hover:border-outline-variant" href="services.html">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary group-hover:neon-text-glow transition-all" data-icon="branding_watermark">branding_watermark</span>
+                    <span class="font-headline font-semibold text-on-surface text-lg">Brand Identity Architecture</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0" data-icon="arrow_outward">arrow_outward</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="mt-12 mb-8 bg-surface-container rounded-xl p-12 md:p-20 text-center flex flex-col items-center gap-8 relative overflow-hidden border border-surface-variant hover:neon-border transition-all duration-300" id="contact">
+        <div class="absolute inset-0 cyber-grid opacity-20 pointer-events-none"></div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-on-surface relative z-10">Ready to start a project?</h2>
+        <p class="font-body text-on-surface-variant max-w-md relative z-10">
+            Initialize the sequence. Let's build something that cuts through the noise.
+        </p>
+        <a class="relative z-10 inline-flex items-center justify-center px-8 py-4 bg-background border border-primary text-primary font-button uppercase tracking-widest text-sm hover:bg-primary/10 neon-button rounded" href="contact.html">
+            Start a Project
+        </a>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-background-deep text-on-surface font-body text-base w-full rounded-t-xl py-16 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 border-t border-surface-variant mt-24">
+    <div class="col-span-1 md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+            <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio Logo" height="36" class="h-9 w-auto invert brightness-0">
+            <span class="font-headline text-2xl font-extrabold text-primary neon-text-primary">Starlitic Studio</span>
+        </div>
+        <p class="text-on-surface-variant text-sm max-w-sm mb-6 font-body">
+            Precision in Digital Production. We design and build high-fidelity interactive experiences across Web, Game, and XR platforms.
+        </p>
+        <p class="text-on-surface-variant text-sm max-w-sm mb-2">
+            <strong>Surrey Office:</strong><br>
+            150 14150 58A Ave, Surrey, BC, Canada
+        </p>
+        <p class="text-on-surface-variant text-sm max-w-sm mb-6">
+            <strong>India Office:</strong><br>
+            Lucknow, India
+        </p>
+        <p class="text-on-surface-variant text-xs">
+            © 2026 Starlitic Studio. All rights reserved.
+        </p>
+    </div>
+    <div>
+        <h4 class="font-label text-sm text-primary uppercase tracking-wider mb-4">Navigation</h4>
+        <ul class="space-y-3">
+            <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="index.html">Home</a></li>
+            <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="services.html">Services</a></li>
+            <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="about.html">About Us</a></li>
+            <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="work.html">Our Work</a></li>
+            <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div>
+        <h4 class="font-label text-sm text-primary uppercase tracking-wider mb-4">Contact Info</h4>
+        <ul class="space-y-3 text-sm text-on-surface-variant font-label">
+            <li>
+                <span class="block text-xs uppercase text-on-surface/50 font-label">General Inquiry</span>
+                <a class="hover:text-secondary transition-all" href="mailto:Admin@starliticstudio.com">Admin@starliticstudio.com</a>
+            </li>
+            <li>
+                <span class="block text-xs uppercase text-on-surface/50 font-label">Production</span>
+                <a class="hover:text-secondary transition-all" href="mailto:Shivani@starliticstudio.com">Shivani@starliticstudio.com</a>
+            </li>
+            <li>
+                <span class="block text-xs uppercase text-on-surface/50 font-label">Call Us</span>
+                <a class="hover:text-secondary transition-all" href="tel:+17788831745">+1 778 883 1745</a>
+            </li>
+        </ul>
+        <div class="mt-6">
+            <h4 class="font-label text-xs text-on-surface/50 uppercase tracking-wider mb-2">Connect</h4>
+            <div class="flex gap-4">
+                <a class="text-on-surface-variant hover:text-secondary transition-all" href="#" aria-label="LinkedIn">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a class="text-on-surface-variant hover:text-secondary transition-all" href="#" aria-label="Twitter">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                </a>
+                <a class="text-on-surface-variant hover:text-secondary transition-all" href="#" aria-label="Instagram">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Navbar blur and shadow effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.replace('bg-surface/80', 'bg-surface/95');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.replace('bg-surface/95', 'bg-surface/80');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu && closeMobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+            closeMobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
