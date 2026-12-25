@@ -2,138 +2,65 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Starlitic Studio - Precision in Digital Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "tertiary-container": "#665200",
-                        "surface-container-highest": "#28283e",
-                        "surface-bright": "#1a1a2e",
-                        "on-tertiary": "#1a1000",
-                        "outline-variant": "#302840",
-                        "on-secondary-container": "#c0fff4",
-                        "outline": "#5a5068",
-                        "background": "#0a0a12",
-                        "surface-dim": "#0f0f1a",
-                        "error-container": "#3d0f0f",
-                        "on-surface-variant": "#a098b0",
-                        "secondary-fixed": "#c0fff4",
-                        "inverse-surface": "#e8e0f0",
-                        "surface-container": "#141422",
-                        "tertiary": "#ffe04a",
-                        "surface-container-lowest": "#0a0a12",
-                        "primary-container": "#b3004e",
-                        "surface-variant": "#1e1e30",
-                        "on-primary": "#1a0010",
-                        "primary-fixed-dim": "#ff80aa",
-                        "on-tertiary-fixed-variant": "#665200",
-                        "inverse-on-surface": "#0a0a12",
-                        "on-secondary-fixed-variant": "#004d4d",
-                        "primary-fixed": "#ffe0ec",
-                        "on-primary-container": "#ffe0ec",
-                        "on-primary-fixed-variant": "#8c0038",
-                        "surface-tint": "#ff2d78",
-                        "on-surface": "#e8e0f0",
-                        "inverse-primary": "#8c0038",
-                        "tertiary-fixed": "#fff0c0",
-                        "on-primary-fixed": "#3d0020",
-                        "on-error": "#1a0000",
-                        "on-background": "#e8e0f0",
-                        "surface": "#0f0f1a",
-                        "secondary-container": "#004d3d",
-                        "primary": "#ff2d78",
-                        "surface-container-low": "#111118",
-                        "error": "#ff4444",
-                        "secondary-fixed-dim": "#00e6b8",
-                        "on-tertiary-container": "#fff0c0",
-                        "tertiary-fixed-dim": "#ffe04a",
-                        "on-secondary": "#001a1a",
-                        "on-error-container": "#ffa0a0",
-                        "on-secondary-fixed": "#001a1a",
-                        "on-tertiary-fixed": "#1a1000",
-                        "surface-container-high": "#1e1e30",
-                        "secondary": "#00ffcc"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "fontFamily": {
-                        "headline": ["Sora", "sans-serif"],
-                        "display": ["Sora", "sans-serif"],
-                        "body": ["Inter", "sans-serif"],
-                        "label": ["Space Grotesk", "sans-serif"]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
-        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
-        .neon-button:hover { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
-        .neon-border { border: 1px solid rgba(255, 45, 120, 0.5); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); }
-        .neon-border-secondary { border: 1px solid rgba(0, 255, 204, 0.5); box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1); }
-        
-        /* Grid Background Pattern */
-        .bg-grid-pattern {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(255, 45, 120, 0.05) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 45, 120, 0.05) 1px, transparent 1px);
-        }
-
-        /* Scroll Reveal Utility */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-    </style>
+<script src="starlitic-tailwind-config.js"></script>
+<link rel="stylesheet" href="starlitic-design-tokens.css">
+<link rel="stylesheet" href="starlitic-theme.css">
 </head>
 <body class="bg-background text-on-background font-body min-h-screen selection:bg-primary/30 selection:text-primary">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <!-- Navigation Header -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-surface-variant transition-all duration-300" id="navbar">
-<div class="flex justify-between items-center px-4 md:px-8 max-w-7xl mx-auto h-20">
-<a href="index.html" class="flex items-center">
-    <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio Logo" class="h-[36px] w-auto invert brightness-0" height="36">
-</a>
-<div class="hidden md:flex space-x-8 items-center">
-<a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="services.html">Services</a>
-<a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="about.html">About</a>
-<a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="work.html">Works</a>
-<a class="bg-surface-variant text-primary font-label px-6 py-2 rounded border border-primary/30 hover:border-primary neon-button transition-all duration-300 flex items-center gap-2" href="contact.html">
-                    Start a Project
-                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</a>
-</div>
-<button class="md:hidden text-primary">
-<span class="material-symbols-outlined">menu</span>
-</button>
-</div>
+<nav class="site-nav fixed top-0 w-full z-50 transition-all duration-300" id="navbar" aria-label="Primary navigation">
+  <div class="flex justify-between items-center px-4 md:px-6 max-w-[1200px] mx-auto h-20">
+    <a href="index.html" class="flex items-center touch-target" aria-label="Starlitic Studio Home">
+      <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio" class="h-[36px] w-auto invert brightness-0" height="36">
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="work.html">Works</a>
+      <a class="btn btn-primary text-sm px-5 py-2.5" href="contact.html">
+        Start a project
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+    <button id="mobile-menu-btn" type="button" class="md:hidden touch-target inline-flex items-center justify-center text-on-surface hover:text-primary rounded-[8px] border border-outline-variant bg-surface" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-outline-variant px-4 py-4 space-y-2">
+    <a class="block nav-link px-3 py-2 rounded-[8px] hover:bg-surface-bright" href="services.html">Services</a>
+    <a class="block nav-link px-3 py-2 rounded-[8px] hover:bg-surface-bright" href="about.html">About</a>
+    <a class="block nav-link px-3 py-2 rounded-[8px] hover:bg-surface-bright" href="work.html">Works</a>
+    <a class="btn btn-primary w-full mt-2" href="contact.html">
+      Start a project
+      <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
 </nav>
-<main class="pt-20">
+<main id="main-content" class="pt-20">
 <!-- Hero Section with Background Image -->
-<section class="relative min-h-[921px] flex items-center justify-center overflow-hidden">
-<div class="absolute inset-0 w-full h-full -z-10 bg-cover bg-center opacity-40" style="background-image: url('images/Ashu ArtStation/ashutosh-sharma-4k-planet-done-cyan-bloom-from-05-to-03-less-clarity-choosen1-min.jpg');"></div>
-<div class="relative z-10 text-center px-4 max-w-5xl mx-auto reveal active">
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-secondary/30 bg-secondary/10 text-secondary font-label text-sm mb-8">
-<span class="material-symbols-outlined text-sm">bolt</span>
-                    Precision Digital Production
+<section class="relative min-h-[760px] md:min-h-[840px] flex items-center justify-center overflow-hidden hero-surface">
+<div class="absolute inset-0 w-full h-full z-0 bg-cover bg-center opacity-25 pointer-events-none" style="background-image: url('images/Ashu ArtStation/ashutosh-sharma-4k-planet-done-cyan-bloom-from-05-to-03-less-clarity-choosen1-min.jpg');"></div>
+<div class="relative z-10 text-center px-4 max-w-[1200px] mx-auto py-20 reveal active">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-outline-variant bg-surface/80 text-primary mono-label mb-8">
+<span class="material-symbols-outlined text-sm" aria-hidden="true">bolt</span>
+                    01 / Precision Digital Production
                 </div>
-<h1 class="font-headline text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">Immersive Digital Experiences for Brands, Games, and the Web</h1>
-<p class="font-body text-xl text-on-surface-variant mb-10 max-w-2xl mx-auto">Starlitic Studio designs and builds AR/VR/XR experiences, 3D visuals, games, and web platforms for brands, startups, and businesses.</p>
+<h1 class="font-headline text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight leading-[1.125] text-on-surface">Immersive Digital Experiences for Brands, Games, and the Web</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant mb-10 max-w-2xl mx-auto">Starlitic Studio designs and builds AR/VR/XR experiences, 3D visuals, games, and web platforms for brands, startups, and businesses.</p>
 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="work.html" class="bg-surface-container-high text-primary font-label px-8 py-4 rounded border border-primary/50 neon-button transition-all duration-300 text-lg flex items-center justify-center gap-2">
-                        View Selected Works
-                        <span class="material-symbols-outlined">grid_view</span>
+<a href="contact.html" class="btn btn-primary px-8 py-3.5 text-base">
+                        Start a project
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
 </a>
-<a href="about.html" class="text-secondary font-label px-8 py-4 rounded border border-secondary/30 hover:border-secondary hover:bg-secondary/10 transition-all duration-300 text-lg flex items-center justify-center">
-                        Our Process
+<a href="work.html" class="btn btn-secondary px-8 py-3.5 text-base">
+                        Explore projects
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">grid_view</span>
 </a>
 </div>
 </div>
@@ -155,7 +82,7 @@
 <section class="py-24 max-w-7xl mx-auto px-4 relative reveal active">
 <div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none -z-10"></div>
 <div class="mb-16">
-<h2 class="font-headline text-3xl md:text-5xl font-bold mb-4">Why Work <span class="text-secondary neon-text-secondary">With Us</span></h2>
+<h2 class="font-headline text-3xl md:text-5xl font-bold mb-4">Why Work <span class="text-secondary-text neon-text-secondary-text">With Us</span></h2>
 <p class="font-body text-on-surface-variant max-w-2xl">The foundational pillars that govern our approach to engineering digital experiences.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -171,10 +98,10 @@
 <div class="bg-surface-container rounded-xl p-8 border border-surface-variant hover:neon-border-secondary transition-all duration-300 group md:col-span-2 relative overflow-hidden">
 <div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
 <div class="relative z-10">
-<div class="w-12 h-12 rounded bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<div class="w-12 h-12 rounded bg-secondary/10 flex items-center justify-center mb-6 text-secondary-text group-hover:scale-110 transition-transform">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">design_services</span>
 </div>
-<h3 class="font-headline text-xl font-bold mb-3 text-on-surface group-hover:text-secondary transition-colors">Creative Excellence</h3>
+<h3 class="font-headline text-xl font-bold mb-3 text-on-surface group-hover:text-secondary-text transition-colors">Creative Excellence</h3>
 <p class="font-body text-on-surface-variant text-sm max-w-md">Pushing aesthetic boundaries while maintaining strict usability standards. Our interfaces are designed to be immersive, memorable, and intuitively navigated by users seeking premium digital interactions.</p>
 </div>
 </div>
@@ -198,38 +125,46 @@
 <h2 class="font-headline text-3xl md:text-5xl font-bold mb-4">Services</h2>
 <p class="font-body text-on-surface-variant max-w-xl">Specialized capabilities engineered to solve complex digital challenges.</p>
 </div>
-<a class="font-label text-secondary hover:text-primary transition-colors flex items-center gap-2" href="services.html">
+<a class="font-label text-secondary-text hover:text-primary transition-colors flex items-center gap-2" href="services.html">
                         View All Capabilities
                         <span class="material-symbols-outlined text-sm">arrow_outward</span>
 </a>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 <!-- Service 1 -->
-<a class="block bg-background p-6 rounded-lg border border-surface-variant hover:neon-border transition-all duration-300 group relative overflow-hidden" href="ar-vr.html">
-<div class="absolute bottom-0 left-0 w-full h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
-<span class="material-symbols-outlined text-primary mb-4 text-3xl">code</span>
-<h3 class="font-headline font-bold text-lg mb-2">AR VR Solutions</h3>
+<a class="block bg-surface p-6 rounded-[12px] border border-outline-variant glow-primary-hover group relative overflow-hidden no-underline" href="ar-vr.html">
+<div class="flex items-center gap-3 mb-4">
+  <span class="accent-pill accent-xr" aria-hidden="true"></span>
+  <span class="material-symbols-outlined text-accent-xr text-2xl" aria-hidden="true">view_in_ar</span>
+</div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2 group-hover:text-primary transition-colors">AR / VR / XR</h3>
 <p class="font-body text-sm text-on-surface-variant line-clamp-3">We build immersive augmented, virtual, and mixed reality experiences that redefine interaction.</p>
 </a>
 <!-- Service 2 -->
-<a class="block bg-background p-6 rounded-lg border border-surface-variant hover:neon-border-secondary transition-all duration-300 group relative overflow-hidden" href="3d.html">
-<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
-<span class="material-symbols-outlined text-secondary mb-4 text-3xl">view_quilt</span>
-<h3 class="font-headline font-bold text-lg mb-2">3D Modeling &amp; Animation</h3>
+<a class="block bg-surface p-6 rounded-[12px] border border-outline-variant glow-primary-hover group relative overflow-hidden no-underline" href="3d.html">
+<div class="flex items-center gap-3 mb-4">
+  <span class="accent-pill accent-3d" aria-hidden="true"></span>
+  <span class="material-symbols-outlined text-accent-3d text-2xl" aria-hidden="true">view_quilt</span>
+</div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2 group-hover:text-primary transition-colors">3D &amp; Animation</h3>
 <p class="font-body text-sm text-on-surface-variant line-clamp-3">From concept to final render, we create high-fidelity 3D assets, models, and environments.</p>
 </a>
 <!-- Service 3 -->
-<a class="block bg-background p-6 rounded-lg border border-surface-variant hover:neon-border transition-all duration-300 group relative overflow-hidden" href="game-development.html">
-<div class="absolute bottom-0 left-0 w-full h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
-<span class="material-symbols-outlined text-primary mb-4 text-3xl">animation</span>
-<h3 class="font-headline font-bold text-lg mb-2">Game Development</h3>
+<a class="block bg-surface p-6 rounded-[12px] border border-outline-variant glow-primary-hover group relative overflow-hidden no-underline" href="game-development.html">
+<div class="flex items-center gap-3 mb-4">
+  <span class="accent-pill accent-game" aria-hidden="true"></span>
+  <span class="material-symbols-outlined text-accent-game text-2xl" aria-hidden="true">sports_esports</span>
+</div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2 group-hover:text-primary transition-colors">Game Development</h3>
 <p class="font-body text-sm text-on-surface-variant line-clamp-3">We design and develop polished game experiences for mobile, PC, and consoles.</p>
 </a>
 <!-- Service 4 -->
-<a class="block bg-background p-6 rounded-lg border border-surface-variant hover:neon-border-secondary transition-all duration-300 group relative overflow-hidden" href="web-development.html">
-<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
-<span class="material-symbols-outlined text-secondary mb-4 text-3xl">hub</span>
-<h3 class="font-headline font-bold text-lg mb-2">Web Development</h3>
+<a class="block bg-surface p-6 rounded-[12px] border border-outline-variant glow-primary-hover group relative overflow-hidden no-underline" href="web-development.html">
+<div class="flex items-center gap-3 mb-4">
+  <span class="accent-pill accent-web" aria-hidden="true"></span>
+  <span class="material-symbols-outlined text-accent-web text-2xl" aria-hidden="true">hub</span>
+</div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2 group-hover:text-primary transition-colors">Web Development</h3>
 <p class="font-body text-sm text-on-surface-variant line-clamp-3">We build performant, secure, and responsive web platforms.</p>
 </a>
 </div>
@@ -238,7 +173,7 @@
 <!-- Selected Works -->
 <section class="py-24 max-w-7xl mx-auto px-4 reveal active">
 <div class="mb-16 text-center">
-<h2 class="font-headline text-3xl md:text-5xl font-bold mb-4">Selected <span class="text-primary neon-text-primary">Work</span></h2><a href="work.html#recent-projects" class="inline-block mt-1 font-label text-primary underline underline-offset-4 hover:text-secondary">See recent mobile projects</a>
+<h2 class="font-headline text-3xl md:text-5xl font-bold mb-4">Selected <span class="text-primary neon-text-primary">Work</span></h2><a href="work.html#recent-projects" class="inline-block mt-1 font-label text-primary underline underline-offset-4 hover:text-secondary-text">See recent mobile projects</a>
 <p class="font-body text-on-surface-variant">Recent transmissions from our production environment.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -261,7 +196,7 @@
 <div class="absolute inset-0 bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-700" data-alt="A highly detailed 3D model of a medieval battle axe with intricate engravings and realistic textures." style="background-image: url('images/Ashu ArtStation/Medieval Axe.webp')"></div>
 <div class="absolute bottom-0 left-0 p-8 z-20 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
 <div class="flex gap-2 mb-3">
-<span class="text-xs font-label px-2 py-1 bg-surface-variant/80 backdrop-blur rounded text-secondary">3D Prop</span>
+<span class="text-xs font-label px-2 py-1 bg-surface-variant/80 backdrop-blur rounded text-secondary-text">3D Prop</span>
 <span class="text-xs font-label px-2 py-1 bg-surface-variant/80 backdrop-blur rounded text-on-surface-variant">Design</span>
 </div>
 <h3 class="font-headline text-2xl font-bold text-on-surface mb-2">Medieval Weaponry</h3>
@@ -287,63 +222,66 @@
 <div class="absolute inset-0 bg-contain bg-no-repeat bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-700" style="background-image: url('images/portfolio/red-hot-ball.png')"></div>
 <div class="absolute bottom-0 left-0 p-8 z-20 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
 <div class="flex gap-2 mb-3">
-<span class="text-xs font-label px-2 py-1 bg-surface-variant/80 backdrop-blur rounded text-secondary">Unity / Mobile</span>
+<span class="text-xs font-label px-2 py-1 bg-surface-variant/80 backdrop-blur rounded text-secondary-text">Unity / Mobile</span>
 <span class="text-xs font-label px-2 py-1 bg-surface-variant/80 backdrop-blur rounded text-on-surface-variant">Games &amp; Apps</span>
 </div>
 <h3 class="font-headline text-2xl font-bold text-on-surface mb-2">Red Hot Ball, IMHO &amp; Word Zenith</h3>
-<p class="font-body text-sm text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Shipped Android &amp; iOS games and social apps � explore all 17 projects</p>
+<p class="font-body text-sm text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Shipped Android &amp; iOS games and social apps — explore all 17 projects</p>
 </div>
 </a>
 </div>
 </section>
 </main>
 <!-- Footer Section -->
-<footer class="bg-background-deep text-primary font-body text-base w-full rounded-t-xl py-16 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 border-t border-surface-variant mt-24">
-<div class="col-span-1">
-<a href="index.html" class="flex items-center mb-4">
-    <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio Logo" class="h-9 w-auto invert brightness-0" height="36">
-</a>
-<p class="text-on-surface-variant text-sm mb-4">Precision in Digital Production.</p>
-<p class="text-on-surface-variant text-xs">© 2026 Starlitic Studio. All rights reserved.</p>
-</div>
-<div>
-<h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Navigation</h4>
-<ul class="space-y-3">
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="index.html">Home</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="services.html">Services</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="about.html">About</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="work.html">Works</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="contact.html">Contact</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Connect</h4>
-<ul class="space-y-3">
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="#">LinkedIn</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="#">Twitter</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="#">Instagram</a></li>
-<li class=""><a class="text-on-surface-variant hover:text-secondary transition-all" href="#">Behance</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Contact Info</h4>
-<ul class="space-y-4 text-on-surface-variant text-sm">
-<li class="flex flex-col">
-<span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Email</span>
-<a class="hover:text-secondary transition-all" href="mailto:Admin@starliticstudio.com">Admin@starliticstudio.com</a>
-<a class="hover:text-secondary transition-all" href="mailto:Shivani@starliticstudio.com">Shivani@starliticstudio.com</a>
-</li>
-<li class="flex flex-col">
-<span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Phone</span>
-<a class="hover:text-secondary transition-all" href="tel:+17788831745">+1 778 883 1745</a>
-</li>
-<li class="flex flex-col">
-<span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Addresses</span>
-<span>150 14150 58A Ave, Surrey, BC, Canada</span>
-<span class="mt-1">Lucknow, India</span>
-</li>
-</ul>
-</div>
+<footer class="bg-background text-on-surface font-body text-base w-full border-t border-outline-variant mt-24">
+  <div class="max-w-[1200px] mx-auto py-16 px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="col-span-1">
+      <a href="index.html" class="inline-flex items-center mb-4">
+        <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio" class="h-9 w-auto invert brightness-0" height="36">
+      </a>
+      <p class="text-on-surface-variant text-sm mb-4">Precision in Digital Production.</p>
+      <p class="text-text-muted text-xs">&copy; 2026 Starlitic Studio. All rights reserved.</p>
+    </div>
+    <div>
+      <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Navigation</h4>
+      <ul class="space-y-2">
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="index.html">Home</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="services.html">Services</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="about.html">About</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="work.html">Works</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="faq.html">FAQ</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Capabilities</h4>
+      <ul class="space-y-2">
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="ar-vr.html">AR / VR / XR</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="game-development.html">Game Development</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="3d.html">3D &amp; Animation</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="web-development.html">Web Development</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Contact Info</h4>
+      <ul class="space-y-4 text-on-surface-variant text-sm">
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Email</span>
+          <a class="hover:text-primary transition-colors" href="mailto:Admin@starliticstudio.com">Admin@starliticstudio.com</a>
+          <a class="hover:text-primary transition-colors" href="mailto:Shivani@starliticstudio.com">Shivani@starliticstudio.com</a>
+        </li>
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Phone</span>
+          <a class="hover:text-primary transition-colors" href="tel:+17788831745">+1 778 883 1745</a>
+        </li>
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Addresses</span>
+          <span>150 14150 58A Ave, Surrey, BC, Canada</span>
+          <span class="mt-1">Lucknow, India</span>
+        </li>
+      </ul>
+    </div>
+  </div>
 </footer>
 <script>
         // Simple Scroll Reveal Logic
@@ -378,6 +316,7 @@
             });
         });
     </script>
+<script src="starlitic-ui.js"></script>
 </body></html>
 
 <!-- CI/CD Test Commit -->

@@ -1,214 +1,67 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Starlitic Studio - Works</title>
-    <meta name="description" content="Explore Starlitic Studio's high-fidelity 3D assets, environment designs, character models, and interactive XR media.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    
-    <!-- Google Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-    
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "tertiary-container": "#665200",
-                        "surface-container-highest": "#28283e",
-                        "surface-bright": "#1a1a2e",
-                        "on-tertiary": "#1a1000",
-                        "outline-variant": "#302840",
-                        "on-secondary-container": "#c0fff4",
-                        "outline": "#5a5068",
-                        "background": "#0a0a12",
-                        "surface-dim": "#0f0f1a",
-                        "error-container": "#3d0f0f",
-                        "on-surface-variant": "#a098b0",
-                        "secondary-fixed": "#c0fff4",
-                        "inverse-surface": "#e8e0f0",
-                        "surface-container": "#141422",
-                        "tertiary": "#ffe04a",
-                        "surface-container-lowest": "#0a0a12",
-                        "primary-container": "#b3004e",
-                        "surface-variant": "#1e1e30",
-                        "on-primary": "#1a0010",
-                        "primary-fixed-dim": "#ff80aa",
-                        "on-tertiary-fixed-variant": "#665200",
-                        "inverse-on-surface": "#0a0a12",
-                        "on-secondary-fixed-variant": "#004d4d",
-                        "primary-fixed": "#ffe0ec",
-                        "on-primary-container": "#ffe0ec",
-                        "on-primary-fixed-variant": "#8c0038",
-                        "surface-tint": "#ff2d78",
-                        "on-surface": "#e8e0f0",
-                        "inverse-primary": "#8c0038",
-                        "tertiary-fixed": "#fff0c0",
-                        "on-primary-fixed": "#3d0020",
-                        "on-error": "#1a0000",
-                        "on-background": "#e8e0f0",
-                        "surface": "#0f0f1a",
-                        "secondary-container": "#004d3d",
-                        "primary": "#ff2d78",
-                        "surface-container-low": "#111118",
-                        "error": "#ff4444",
-                        "secondary-fixed-dim": "#00e6b8",
-                        "on-tertiary-container": "#fff0c0",
-                        "tertiary-fixed-dim": "#ffe04a",
-                        "on-secondary": "#001a1a",
-                        "on-error-container": "#ffa0a0",
-                        "on-secondary-fixed": "#001a1a",
-                        "on-tertiary-fixed": "#1a1000",
-                        "surface-container-high": "#1e1e30",
-                        "secondary": "#00ffcc",
-                        "background-deep": "#05050a"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-mobile": "1.5rem",
-                        "gutter": "2rem",
-                        "container-max": "1200px",
-                        "section-gap": "6rem",
-                        "stack-lg": "3rem"
-                    },
-                    "fontFamily": {
-                        "headline": ["Sora", "sans-serif"],
-                        "display": ["Sora", "sans-serif"],
-                        "body": ["Inter", "sans-serif"],
-                        "label": ["Space Grotesk", "sans-serif"]
-                    },
-                    "boxShadow": {
-                        "glow-primary": "0 0 16px rgba(255, 45, 120, 0.4)",
-                        "glow-secondary": "0 0 16px rgba(0, 255, 204, 0.4)",
-                        "glow-inner-primary": "inset 0 0 12px rgba(255, 45, 120, 0.1)"
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Neon Glow Utilities */
-        .text-glow-primary {
-            text-shadow: 0 0 8px #ff2d78;
-        }
-        .text-glow-secondary {
-            text-shadow: 0 0 8px #00ffcc;
-        }
-        .neon-text-primary {
-            text-shadow: 0 0 8px #ff2d78;
-        }
-        .neon-text-secondary {
-            text-shadow: 0 0 8px #00ffcc;
-        }
-        .neon-button:hover {
-            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
-        }
-        .neon-border {
-            border: 1px solid rgba(255, 45, 120, 0.4);
-            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1), 0 0 8px rgba(255, 45, 120, 0.1);
-        }
-        .neon-border-secondary {
-            border: 1px solid rgba(0, 255, 204, 0.4);
-            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1), 0 0 8px rgba(0, 255, 204, 0.1);
-        }
-        
-        /* Scanline Background Texture */
-        .bg-scanlines {
-            background-image: linear-gradient(
-                to bottom,
-                rgba(255,255,255,0),
-                rgba(255,255,255,0) 50%,
-                rgba(10, 10, 18, 0.2) 50%,
-                rgba(10, 10, 18, 0.2)
-            );
-            background-size: 100% 4px;
-        }
-
-        /* Ambient Background Gradient */
-        .bg-ambient {
-            background: radial-gradient(circle at 50% 50%, rgba(255, 45, 120, 0.05) 0%, rgba(10, 10, 18, 1) 100%);
-        }
-
-        /* Grid Background Pattern */
-        .bg-grid-pattern {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(255, 45, 120, 0.03) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 45, 120, 0.03) 1px, transparent 1px);
-        }
-
-        /* Scroll Reveal Utility */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-    </style>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Starlitic Studio - Works</title>
+<meta name="description" content="Explore Starlitic Studio's high-fidelity 3D assets, environment designs, character models, and interactive XR media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="starlitic-tailwind-config.js"></script>
+<link rel="stylesheet" href="starlitic-design-tokens.css">
+<link rel="stylesheet" href="starlitic-theme.css">
 </head>
 <body class="bg-background text-on-background font-body min-h-screen flex flex-col relative overflow-x-hidden antialiased">
+<a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Ambient Background Effects -->
     <div class="absolute inset-0 bg-ambient z-0 pointer-events-none"></div>
     <div class="absolute inset-0 bg-scanlines z-0 pointer-events-none opacity-50"></div>
     <div class="absolute inset-0 bg-grid-pattern z-0 pointer-events-none opacity-30"></div>
 
     <!-- Navigation Header -->
-    <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-surface-variant transition-all duration-300" id="navbar">
-        <div class="flex justify-between items-center px-4 md:px-8 max-w-7xl mx-auto h-20">
-            <!-- Logo -->
-            <a class="flex items-center gap-3" href="index.html">
-                <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio Logo" height="36" class="h-9 w-auto invert brightness-0">
-                <span class="font-headline text-2xl font-bold text-primary neon-text-primary tracking-tight">Starlitic Studio</span>
-            </a>
-            
-            <!-- Desktop Links -->
-            <div class="hidden md:flex space-x-8 items-center">
-                <a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="services.html">Services</a>
-                <a class="font-label text-on-surface-variant hover:text-primary hover:neon-text-primary transition-colors duration-300" href="about.html">About</a>
-                <a class="font-label text-primary font-bold border-b-2 border-primary pb-1 hover:neon-text-primary transition-colors duration-300" href="work.html">Works</a>
-                <a class="bg-surface-variant text-primary font-label px-6 py-2 rounded border border-primary/30 hover:border-primary neon-button transition-all duration-300 flex items-center gap-2" href="contact.html">
-                    Start a Project
-                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                </a>
-            </div>
-            
-            <!-- Mobile Toggle Button -->
-            <button class="md:hidden text-primary" id="mobile-menu-btn" aria-label="Open Menu">
-                <span class="material-symbols-outlined text-2xl">menu</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 z-50 bg-background/98 backdrop-blur-lg hidden flex flex-col justify-center items-center space-y-8">
-        <button id="close-mobile-menu" class="absolute top-6 right-6 text-primary" aria-label="Close Menu">
-            <span class="material-symbols-outlined text-3xl">close</span>
-        </button>
-        <a class="font-headline text-2xl text-on-surface hover:text-primary transition-colors" href="services.html">Services</a>
-        <a class="font-headline text-2xl text-on-surface hover:text-primary transition-colors" href="about.html">About</a>
-        <a class="font-headline text-2xl text-on-surface hover:text-primary transition-colors" href="work.html">Works</a>
-        <a class="bg-surface-variant text-primary font-label px-8 py-3 rounded border border-primary/30 hover:border-primary neon-button transition-all duration-300 flex items-center gap-2 text-lg" href="contact.html">
-            Start a Project
-            <span class="material-symbols-outlined text-sm">arrow_forward</span>
-        </a>
+<nav class="site-nav fixed top-0 w-full z-50 transition-all duration-300" id="navbar" aria-label="Primary navigation">
+  <div class="flex justify-between items-center px-4 md:px-6 max-w-[1200px] mx-auto h-20">
+    <a href="index.html" class="flex items-center touch-target" aria-label="Starlitic Studio Home">
+      <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio" class="h-[36px] w-auto invert brightness-0" height="36">
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="work.html" aria-current="page">Works</a>
+      <a class="btn btn-primary text-sm px-5 py-2.5" href="contact.html">
+        Start a project
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+      </a>
     </div>
+    <button id="mobile-menu-btn" type="button" class="md:hidden touch-target inline-flex items-center justify-center text-on-surface hover:text-primary rounded-[8px] border border-outline-variant bg-surface" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-outline-variant px-4 py-4 space-y-2">
+    <a class="block nav-link px-3 py-2 rounded-[8px] hover:bg-surface-bright" href="services.html">Services</a>
+    <a class="block nav-link px-3 py-2 rounded-[8px] hover:bg-surface-bright" href="about.html">About</a>
+    <a class="block nav-link px-3 py-2 rounded-[8px] hover:bg-surface-bright" href="work.html" aria-current="page">Works</a>
+    <a class="btn btn-primary w-full mt-2" href="contact.html">
+      Start a project
+      <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</nav>
 
     <!-- Main Content Canvas -->
-    <main class="flex-grow max-w-7xl mx-auto w-full px-margin-mobile md:px-gutter pt-32 pb-16 relative z-10">
+    <main id="main-content" class="flex-grow max-w-7xl mx-auto w-full px-margin-mobile md:px-gutter pt-32 pb-16 relative z-10">
         
         <!-- Page Header -->
         <div class="mb-16 reveal active">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/5 text-secondary font-label text-xs uppercase tracking-widest mb-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/5 text-secondary-text font-label text-xs uppercase tracking-widest mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
                 Selected Works
             </div>
             <h1 class="font-display text-4xl md:text-6xl font-bold text-on-surface leading-tight font-headline">
-                Immersive worlds, modeled with <span class="text-secondary neon-text-secondary">absolute precision</span>.
+                Immersive worlds, modeled with <span class="text-secondary-text neon-text-secondary-text">absolute precision</span>.
             </h1>
             <p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl mt-4">
                 Explore recent mobile projects, 3D environments and character work, and interactive XR demos.
@@ -243,8 +96,8 @@
                         <p class="font-label text-sm font-medium text-on-surface">Lead Developer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Open-world first-person walking simulator with a proprietary camera mechanic, custom shaders, and asset streaming. Funded by Epic MegaGrants.</p>
                         <div class="mt-auto pt-1 flex gap-4">
-                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://www.oddjoint.com/games" target="_blank" rel="noopener">Oddjoint</a>
-                            <a class="font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://www.reddit.com/r/KaisDream/" target="_blank" rel="noopener">Reddit</a>
+                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://www.oddjoint.com/games" target="_blank" rel="noopener">Oddjoint</a>
+                            <a class="font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://www.reddit.com/r/KaisDream/" target="_blank" rel="noopener">Reddit</a>
                         </div>
                     </div>
                 </article>
@@ -258,7 +111,7 @@
                         <h3 class="font-headline text-xl font-bold text-on-surface">Red Hot Ball</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Solo Developer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Physics puzzle game where heat and ice shape the route through each level, featuring Google Play Services, object pooling, and a custom Unity hyper-casual pipeline.</p>
-                        <a class="mt-auto pt-1 font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://play.google.com/store/apps/details?id=com.Exflia.RedHotBalls&amp;hl=en" target="_blank" rel="noopener">View on Google Play</a>
+                        <a class="mt-auto pt-1 font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://play.google.com/store/apps/details?id=com.Exflia.RedHotBalls&amp;hl=en" target="_blank" rel="noopener">View on Google Play</a>
                     </div>
                 </article>
 
@@ -272,8 +125,8 @@
                         <p class="font-label text-sm font-medium text-on-surface">Unity Developer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Mobile word puzzle blending crossword depth with word search simplicity. Built reusable quests, notifications, IAPs, ad SDKs, and consent controls.</p>
                         <div class="mt-auto pt-1 flex gap-4">
-                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://play.google.com/store/apps/details?id=com.wordgame.wordzenith" target="_blank" rel="noopener">Google Play</a>
-                            <a class="font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://apps.apple.com/in/app/word-zenith-wisdom-book-game/id6746398102" target="_blank" rel="noopener">App Store</a>
+                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://play.google.com/store/apps/details?id=com.wordgame.wordzenith" target="_blank" rel="noopener">Google Play</a>
+                            <a class="font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://apps.apple.com/in/app/word-zenith-wisdom-book-game/id6746398102" target="_blank" rel="noopener">App Store</a>
                         </div>
                     </div>
                 </article>
@@ -288,8 +141,8 @@
                         <p class="font-label text-sm font-medium text-on-surface">Unity Developer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Anonymous friend Q&amp;A and social games hub (AMA, Unpopular Opinion, Rizzler, CUPID) with native Instagram/WhatsApp/Snapchat sharing and multilingual RTL support.</p>
                         <div class="mt-auto pt-1 flex gap-4">
-                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://play.google.com/store/apps/details?id=cool.imho.sharechatconnect.android&amp;hl=en_IN" target="_blank" rel="noopener">Google Play</a>
-                            <a class="font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://apps.apple.com/in/app/imho-honest-q-a-with-friends/id6743737312" target="_blank" rel="noopener">App Store</a>
+                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://play.google.com/store/apps/details?id=cool.imho.sharechatconnect.android&amp;hl=en_IN" target="_blank" rel="noopener">Google Play</a>
+                            <a class="font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://apps.apple.com/in/app/imho-honest-q-a-with-friends/id6743737312" target="_blank" rel="noopener">App Store</a>
                         </div>
                     </div>
                 </article>
@@ -299,11 +152,11 @@
                         <img src="images/portfolio/rokeyas-garden.png" alt="Rokeya's Garden VR and WebGL" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col gap-3 p-6">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Unity / Cardboard VR / WebGL</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Unity / Cardboard VR / WebGL</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">Rokeya's Garden</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Lead Developer, Technical Artist</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">VR experience commemorating the legacy of Indian writer Rokeya Begum Hussain, built with Google Cardboard SDK for Android VR and optimized WebGL.</p>
-                        <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://oddjoint.itch.io/rokeyas-museum" target="_blank" rel="noopener">View on itch.io</a>
+                        <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://oddjoint.itch.io/rokeyas-museum" target="_blank" rel="noopener">View on itch.io</a>
                     </div>
                 </article>
 
@@ -312,7 +165,7 @@
                         <img src="images/portfolio/anant-ratri.png" alt="Anant Ratri procedural horror" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col gap-3 p-6">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Unreal Engine / Procedural / PC</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Unreal Engine / Procedural / PC</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">Anant Ratri</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Developer and Designer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Psychological horror game set in a procedurally generated world with designer-friendly procedural level tooling, custom inventory, and interactive puzzles.</p>
@@ -328,7 +181,7 @@
                         <h3 class="font-headline text-xl font-bold text-on-surface">Gone Away</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Game Developer | Designer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">RPG adventure game built for the Aard Game Jam #3 using YAHAHA Game Studio.</p>
-                        <a class="mt-auto pt-1 font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://l00n4t1cp4nd4.itch.io/gone-away" target="_blank" rel="noopener">Play on itch.io</a>
+                        <a class="mt-auto pt-1 font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://l00n4t1cp4nd4.itch.io/gone-away" target="_blank" rel="noopener">Play on itch.io</a>
                     </div>
                 </article>
 
@@ -337,13 +190,13 @@
                         <img src="images/portfolio/wobbly-adventures.png" alt="Wobbly Adventures 3D platformer" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col gap-3 p-6">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Unreal Engine / 3D Platformer</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Unreal Engine / 3D Platformer</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">Wobbly Adventures</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Game Designer | Developer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">3D platformer in Unreal Engine featuring custom mechanics, level design, character creation, and integrated HUD and audio.</p>
                         <div class="mt-auto pt-1 flex gap-4">
-                            <a class="font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://l00n4t1cp4nd4.itch.io/wobbly-adventures-across-dimensions" target="_blank" rel="noopener">itch.io</a>
-                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://www.youtube.com/watch?v=F9kIyr89WNE&amp;t=2s" target="_blank" rel="noopener">YouTube</a>
+                            <a class="font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://l00n4t1cp4nd4.itch.io/wobbly-adventures-across-dimensions" target="_blank" rel="noopener">itch.io</a>
+                            <a class="font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://www.youtube.com/watch?v=F9kIyr89WNE&amp;t=2s" target="_blank" rel="noopener">YouTube</a>
                         </div>
                     </div>
                 </article>
@@ -357,7 +210,7 @@
                         <h3 class="font-headline text-xl font-bold text-on-surface">Endless Runner</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Developer | Technical Artist</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Fully procedural endless runner in Unity with textures, animations, and gameplay generated dynamically via C# and Shader Graph.</p>
-                        <a class="mt-auto pt-1 font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary" href="https://youtu.be/vDg3BesL8pg" target="_blank" rel="noopener">Watch on YouTube</a>
+                        <a class="mt-auto pt-1 font-label text-sm font-medium text-primary underline underline-offset-4 hover:text-secondary-text" href="https://youtu.be/vDg3BesL8pg" target="_blank" rel="noopener">Watch on YouTube</a>
                     </div>
                 </article>
 
@@ -366,7 +219,7 @@
                         <img src="images/portfolio/third-person-shooter.png" alt="Third Person Shooter Unreal Engine 5" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col gap-3 p-6">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Unreal Engine 5 / C++</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Unreal Engine 5 / C++</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">Third Person Shooter</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Game Developer</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Sci-fi third-person shooter built with Unreal Engine 5 and C++, featuring combat systems, weapon FX, and HUD integration.</p>
@@ -390,11 +243,11 @@
                         <img src="images/portfolio/procedural-terrain.png" alt="Procedural Endless Terrain Unity" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col gap-3 p-6">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Unity / C# / Shader Graph</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Unity / C# / Shader Graph</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">Procedural Endless Terrain</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Programmer | Technical Artist</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Procedurally generated endless terrain system in Unity using Perlin noise, LOD optimization, and multithreading for smooth performance.</p>
-                        <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://www.youtube.com/watch?v=7BR__hQjtwk" target="_blank" rel="noopener">Watch on YouTube</a>
+                        <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://www.youtube.com/watch?v=7BR__hQjtwk" target="_blank" rel="noopener">Watch on YouTube</a>
                     </div>
                 </article>
 
@@ -415,18 +268,18 @@
                         <img src="images/portfolio/subliminal.png" alt="Subliminal procedural character interactions" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col gap-3 p-6">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">UE5 / Control Rig / IK</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">UE5 / Control Rig / IK</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">Subliminal: Procedural Interactions</h3>
                         <p class="font-label text-sm font-medium text-on-surface">Lead Developer | Procedural Animation Specialist</p>
                         <p class="font-body text-sm leading-relaxed text-on-surface-variant">Created procedural animations in UE5 Control Rig that layer natural environmental interactions over hand-made animations.</p>
-                        <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://www.subliminalgame.com/" target="_blank" rel="noopener">Visit Subliminal</a>
+                        <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary-text underline underline-offset-4 hover:text-primary" href="https://www.subliminalgame.com/" target="_blank" rel="noopener">Visit Subliminal</a>
                     </div>
                 </article>
 
                 <article id="spatial-audio-app" class="scroll-mt-28 flex flex-col overflow-hidden rounded-xl border border-surface-variant bg-surface-container p-6 gap-3">
                     <div class="flex items-center justify-between">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Unity / ARCore / FMOD / Wwise / AWS</span>
-                        <span class="material-symbols-outlined text-secondary text-2xl">spatial_audio_off</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Unity / ARCore / FMOD / Wwise / AWS</span>
+                        <span class="material-symbols-outlined text-secondary-text text-2xl">spatial_audio_off</span>
                     </div>
                     <h3 class="font-headline text-xl font-bold text-on-surface">Spatial Audio Experience App</h3>
                     <p class="font-label text-sm font-medium text-on-surface">Lead Developer | AR &amp; Audio Integration Specialist</p>
@@ -479,8 +332,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                     <div class="p-6 flex flex-col gap-2 relative bg-gradient-to-t from-background-deep to-surface-container flex-grow">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">3D Prop</span>
-                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-secondary transition-colors">Medieval Axe</h3>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">3D Prop</span>
+                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-secondary-text transition-colors">Medieval Axe</h3>
                         <p class="text-sm text-on-surface-variant font-body">A high-polygon tactical weapon prop detailing intricate engraving, metallic wear, and realistic wooden textures.</p>
                     </div>
                 </div>
@@ -507,8 +360,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                     <div class="p-6 flex flex-col gap-2 relative bg-gradient-to-t from-background-deep to-surface-container flex-grow">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">3D Model</span>
-                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-secondary transition-colors">The Iron Throne</h3>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">3D Model</span>
+                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-secondary-text transition-colors">The Iron Throne</h3>
                         <p class="text-sm text-on-surface-variant font-body">A detailed, high-poly replication of the famous fused-sword throne with advanced metallic occlusion mapping.</p>
                     </div>
                 </div>
@@ -535,8 +388,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                     <div class="p-6 flex flex-col gap-2 relative bg-gradient-to-t from-background-deep to-surface-container flex-grow">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">3D Scene</span>
-                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-secondary transition-colors">Luxury Interior</h3>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">3D Scene</span>
+                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-secondary-text transition-colors">Luxury Interior</h3>
                         <p class="text-sm text-on-surface-variant font-body">An interior architectural visualization utilizing photorealistic light-bounce grids and high-end modern furniture assets.</p>
                     </div>
                 </div>
@@ -573,7 +426,7 @@
                             class="w-full h-full object-cover"></video>
                     </div>
                     <div class="p-6 flex flex-col gap-2 relative bg-gradient-to-t from-background-deep to-surface-container flex-grow">
-                        <span class="font-label text-xs uppercase tracking-wider text-secondary">Spatial Design</span>
+                        <span class="font-label text-xs uppercase tracking-wider text-secondary-text">Spatial Design</span>
                         <h3 class="font-headline text-xl font-bold text-on-surface">UEFN Obstacle Course</h3>
                         <p class="text-sm text-on-surface-variant font-body">Unreal Editor for Fortnite interactive obstacle course demonstrating custom physics props and spatial level design.</p>
                     </div>
@@ -598,70 +451,57 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-background-deep text-on-surface font-body text-base w-full rounded-t-xl py-16 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 border-t border-surface-variant mt-24 relative z-10">
-        <div class="col-span-1 md:col-span-2">
-            <div class="flex items-center gap-3 mb-4">
-                <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio Logo" height="36" class="h-9 w-auto invert brightness-0">
-                <span class="font-headline text-2xl font-extrabold text-primary neon-text-primary">Starlitic Studio</span>
-            </div>
-            <p class="text-on-surface-variant text-sm max-w-sm mb-6 font-body">
-                Precision in Digital Production. We design and build high-fidelity interactive experiences across Web, Game, and XR platforms.
-            </p>
-            <p class="text-on-surface-variant text-sm max-w-sm mb-2">
-                <strong>Surrey Office:</strong><br>
-                150 14150 58A Ave, Surrey, BC, Canada
-            </p>
-            <p class="text-on-surface-variant text-sm max-w-sm mb-6">
-                <strong>India Office:</strong><br>
-                Lucknow, India
-            </p>
-            <p class="text-on-surface-variant text-xs">
-                © 2026 Starlitic Studio. All rights reserved.
-            </p>
-        </div>
-        <div>
-            <h4 class="font-label text-sm text-primary uppercase tracking-wider mb-4">Navigation</h4>
-            <ul class="space-y-3">
-                <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="index.html">Home</a></li>
-                <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="services.html">Services</a></li>
-                <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="about.html">About Us</a></li>
-                <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="work.html">Our Work</a></li>
-                <li><a class="text-on-surface-variant hover:text-secondary transition-all" href="contact.html">Contact</a></li>
-            </ul>
-        </div>
-        <div>
-            <h4 class="font-label text-sm text-primary uppercase tracking-wider mb-4">Contact Info</h4>
-            <ul class="space-y-3 text-sm text-on-surface-variant font-label">
-                <li>
-                    <span class="block text-xs uppercase text-on-surface/50 font-label">General Inquiry</span>
-                    <a class="hover:text-secondary transition-all" href="mailto:Admin@starliticstudio.com">Admin@starliticstudio.com</a>
-                </li>
-                <li>
-                    <span class="block text-xs uppercase text-on-surface/50 font-label">Production</span>
-                    <a class="hover:text-secondary transition-all" href="mailto:Shivani@starliticstudio.com">Shivani@starliticstudio.com</a>
-                </li>
-                <li>
-                    <span class="block text-xs uppercase text-on-surface/50 font-label">Call Us</span>
-                    <a class="hover:text-secondary transition-all" href="tel:+17788831745">+1 778 883 1745</a>
-                </li>
-            </ul>
-            <div class="mt-6">
-                <h4 class="font-label text-xs text-on-surface/50 uppercase tracking-wider mb-2">Connect</h4>
-                <div class="flex gap-4">
-                    <a class="text-on-surface-variant hover:text-secondary transition-all" href="#" aria-label="LinkedIn">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    </a>
-                    <a class="text-on-surface-variant hover:text-secondary transition-all" href="#" aria-label="Twitter">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-                    </a>
-                    <a class="text-on-surface-variant hover:text-secondary transition-all" href="#" aria-label="Instagram">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <!-- Footer Section -->
+<footer class="bg-background text-on-surface font-body text-base w-full border-t border-outline-variant mt-24">
+  <div class="max-w-[1200px] mx-auto py-16 px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="col-span-1">
+      <a href="index.html" class="inline-flex items-center mb-4">
+        <img src="images/Logo/Starlitic-16.png" alt="Starlitic Studio" class="h-9 w-auto invert brightness-0" height="36">
+      </a>
+      <p class="text-on-surface-variant text-sm mb-4">Precision in Digital Production.</p>
+      <p class="text-text-muted text-xs">&copy; 2026 Starlitic Studio. All rights reserved.</p>
+    </div>
+    <div>
+      <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Navigation</h4>
+      <ul class="space-y-2">
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="index.html">Home</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="services.html">Services</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="about.html">About</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="work.html">Works</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="faq.html">FAQ</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Capabilities</h4>
+      <ul class="space-y-2">
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="ar-vr.html">AR / VR / XR</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="game-development.html">Game Development</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="3d.html">3D &amp; Animation</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="web-development.html">Web Development</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Contact Info</h4>
+      <ul class="space-y-4 text-on-surface-variant text-sm">
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Email</span>
+          <a class="hover:text-primary transition-colors" href="mailto:Admin@starliticstudio.com">Admin@starliticstudio.com</a>
+          <a class="hover:text-primary transition-colors" href="mailto:Shivani@starliticstudio.com">Shivani@starliticstudio.com</a>
+        </li>
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Phone</span>
+          <a class="hover:text-primary transition-colors" href="tel:+17788831745">+1 778 883 1745</a>
+        </li>
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Addresses</span>
+          <span>150 14150 58A Ave, Surrey, BC, Canada</span>
+          <span class="mt-1">Lucknow, India</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
 
     <script>
         // Scroll Reveal & Interactions
@@ -767,5 +607,6 @@
             }
         });
     </script>
+<script src="starlitic-ui.js"></script>
 </body>
 </html>

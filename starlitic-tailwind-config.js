@@ -1,0 +1,80 @@
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "background": "#080C14",
+                "surface": "#111827",
+                "surface-dim": "#080C14",
+                "surface-bright": "#182235",
+                "surface-container-lowest": "#080C14",
+                "surface-container-low": "#0D131F",
+                "surface-container": "#111827",
+                "surface-container-high": "#182235",
+                "surface-container-highest": "#1E293B",
+                "surface-variant": "#182235",
+                "primary": "#00D9FF",
+                "primary-hover": "#33E1FF",
+                "primary-container": "#083344",
+                "primary-fixed": "#CFFAFE",
+                "primary-fixed-dim": "#67E8F9",
+                "on-primary": "#080C14",
+                "on-primary-container": "#E0F2FE",
+                "on-primary-fixed": "#083344",
+                "on-primary-fixed-variant": "#0E7490",
+                "secondary": "#6366F1",
+                "secondary-text": "#818CF8",
+                "secondary-container": "#1E1B4B",
+                "secondary-fixed": "#E0E7FF",
+                "secondary-fixed-dim": "#A5B4FC",
+                "on-secondary": "#F8FAFC",
+                "on-secondary-container": "#C7D2FE",
+                "on-secondary-fixed": "#1E1B4B",
+                "on-secondary-fixed-variant": "#4338CA",
+                "tertiary": "#2DD4BF",
+                "tertiary-container": "#134E4A",
+                "on-tertiary": "#080C14",
+                "on-tertiary-container": "#CCFBF1",
+                "on-surface": "#F8FAFC",
+                "on-background": "#F8FAFC",
+                "on-surface-variant": "#94A3B8",
+                "text-muted": "#8492A6",
+                "outline": "#64748B",
+                "outline-variant": "#243247",
+                "surface-tint": "#00D9FF",
+                "inverse-surface": "#F8FAFC",
+                "inverse-on-surface": "#080C14",
+                "inverse-primary": "#0E7490",
+                "error": "#F87171",
+                "error-container": "#450A0A",
+                "on-error": "#080C14",
+                "on-error-container": "#FECACA",
+                "success": "#22C55E",
+                "warning": "#FBBF24",
+                "accent-game": "#A78BFA",
+                "accent-xr": "#00D9FF",
+                "accent-app": "#60A5FA",
+                "accent-web": "#2DD4BF",
+                "accent-3d": "#F472B6",
+                "accent-simulation": "#A3E635"
+            },
+            borderRadius: {
+                "DEFAULT": "8px",
+                "lg": "12px",
+                "xl": "16px",
+                "full": "9999px"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "sans-serif"],
+                "display": ["Space Grotesk", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"]
+            },
+            boxShadow: {
+                "glow-primary": "0 0 24px rgba(0, 217, 255, 0.15)",
+                "glow-secondary": "0 0 24px rgba(99, 102, 241, 0.15)"
+            }
+        }
+    }
+};
