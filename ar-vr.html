@@ -184,30 +184,43 @@
                 <iframe class="absolute inset-0 w-full h-full z-10" src="https://www.youtube.com/embed/KiB1gMns8tI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             
-            <!-- Local Videos -->
-            <div class="rounded-xl overflow-hidden border border-surface-variant neon-border-secondary bg-surface-container relative aspect-video group">
-                <video autoplay loop muted playsinline controls class="absolute inset-0 w-full h-full object-cover z-10">
-                    <source src="images/XR Content - Atul/Video/uefn.mp4" type="video/mp4">
-                </video>
-            </div>
-            
+            <!-- Local Videos (Faceless) -->
             <div class="rounded-xl overflow-hidden border border-surface-variant neon-border-primary bg-surface-container relative aspect-video group">
-                <video autoplay loop muted playsinline controls class="absolute inset-0 w-full h-full object-cover z-10">
-                    <source src="images/XR Content - Atul/Video/UEFN and Metahuman.mp4" type="video/mp4">
+                <video controls preload="none" poster="images/showreel/uefn-fall-guys.jpg" playsinline class="absolute inset-0 w-full h-full object-cover z-10">
+                    <source src="images/showreel/uefn-fall-guys.mp4" type="video/mp4">
                 </video>
             </div>
-            
-            <div class="rounded-xl overflow-hidden border border-surface-variant neon-border-primary bg-surface-container relative aspect-video group">
-                <video autoplay loop muted playsinline controls class="absolute inset-0 w-full h-full object-cover z-10">
-                    <source src="images/XR Content - Atul/Video/UEFN Fall guys demo.mp4" type="video/mp4">
-                </video>
-            </div>
-            
-            <div class="rounded-xl overflow-hidden border border-surface-variant neon-border-secondary bg-surface-container relative aspect-video group">
-                <video autoplay loop muted playsinline controls class="absolute inset-0 w-full h-full object-cover z-10">
-                    <source src="images/XR Content - Atul/Video/Video Veo3 Atul.mp4" type="video/mp4">
-                </video>
-            </div>
+        </div>
+    </section>
+
+    <!-- XR & Spatial Projects -->
+    <section class="space-y-8">
+        <div class="mb-8">
+            <h2 class="font-headline text-3xl font-bold text-on-surface mb-2">Featured XR &amp; Spatial Projects</h2>
+            <p class="font-body text-on-surface-variant text-sm max-w-xl">Production VR, WebGL, and AR spatial audio systems built in Unity and Unreal Engine.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="flex flex-col overflow-hidden rounded-xl border border-surface-variant bg-surface-container hover:neon-border-secondary transition-all duration-300">
+                <div class="relative aspect-video overflow-hidden bg-background-deep">
+                    <img src="images/portfolio/rokeyas-garden.png" alt="Rokeya's Garden VR and WebGL experience" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-1 flex-col gap-3 p-6">
+                    <span class="font-label text-xs uppercase tracking-wider text-secondary">Unity / Google Cardboard VR / WebGL</span>
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Rokeya's Garden</h3>
+                    <p class="font-label text-sm font-medium text-on-surface">Lead Developer, Technical Artist</p>
+                    <p class="font-body text-sm leading-relaxed text-on-surface-variant">A VR experience made to commemorate the legacy of the Indian writer Rokeya Begum Hussain, engineered for Android Google Cardboard VR and optimized WebGL.</p>
+                    <a class="mt-auto pt-1 font-label text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary" href="https://oddjoint.itch.io/rokeyas-museum" target="_blank" rel="noopener">Explore on itch.io</a>
+                </div>
+            </article>
+            <article class="flex flex-col overflow-hidden rounded-xl border border-surface-variant bg-surface-container hover:neon-border-primary transition-all duration-300 p-8 justify-between">
+                <div class="space-y-4">
+                    <span class="material-symbols-outlined text-primary text-4xl">spatial_audio_off</span>
+                    <div class="font-label text-xs uppercase tracking-wider text-primary">Unity / ARCore / FMOD / Wwise / AWS</div>
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Spatial Audio Experience App</h3>
+                    <p class="font-label text-sm font-medium text-on-surface">Lead Developer | AR &amp; Audio Integration Specialist</p>
+                    <p class="font-body text-sm leading-relaxed text-on-surface-variant">Built an augmented reality spatial audio app for Aural Mayhem, integrating FMOD, Wwise, Google ARCore XR Plugin, Unity Addressables, and AWS cloud asset delivery.</p>
+                </div>
+            </article>
         </div>
     </section>
 
