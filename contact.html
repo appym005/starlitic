@@ -172,8 +172,7 @@
                     <p id="form-status-text" class="text-sm text-on-surface m-0"></p>
                 </div>
 
-                <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-5" novalidate>
-                    <input type="hidden" name="_next" value="thank-you.html">
+                <form id="contact-form" action="/api/contact" method="POST" class="space-y-5" novalidate>
                     <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -370,35 +369,42 @@
 
                 errorSummary.classList.add("hidden");
 
-                if (form.action.includes("YOUR_FORM_ID")) {
-                    statusBanner.classList.remove("hidden");
-                    statusBanner.classList.add("status-banner--warning");
-                    statusIcon.textContent = "warning";
-                    statusIcon.className = "material-symbols-outlined text-xl shrink-0 text-warning";
-                    statusText.textContent = "Form endpoint is not configured yet (Formspree ID placeholder). Please email Admin@starliticstudio.com directly.";
-                    return;
-                }
-
                 submitBtn.disabled = true;
                 submitBtnText.textContent = "Sending inquiry...";
+
+                const payload = {
+                    name: document.getElementById("name").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    company: document.getElementById("company").value.trim(),
+                    service: document.getElementById("service").value.trim(),
+                    budget: document.getElementById("budget").value.trim(),
+                    timeline: document.getElementById("timeline").value.trim(),
+                    message: document.getElementById("message").value.trim(),
+                    _gotcha: (form.querySelector('[name="_gotcha"]') || {}).value || ""
+                };
 
                 try {
                     const res = await fetch(form.action, {
                         method: "POST",
-                        body: new FormData(form),
-                        headers: { Accept: "application/json" }
+                        body: JSON.stringify(payload),
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        }
                     });
-                    if (res.ok) {
-                        window.location.href = "thank-you.html";
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.ok) {
+                        const refQuery = data.inquiryRef ? `?ref=${encodeURIComponent(data.inquiryRef)}` : "";
+                        window.location.href = `thank-you.html${refQuery}`;
                     } else {
-                        throw new Error("Submission failed");
+                        throw new Error(data.error || "Submission failed");
                     }
                 } catch (err) {
                     statusBanner.classList.remove("hidden");
                     statusBanner.classList.add("status-banner--error");
                     statusIcon.textContent = "error";
                     statusIcon.className = "material-symbols-outlined text-xl shrink-0 text-error";
-                    statusText.textContent = "Delivery failed. Please try again or email Admin@starliticstudio.com.";
+                    statusText.textContent = err.message || "Delivery failed. Please try again or email Admin@starliticstudio.com.";
                 } finally {
                     submitBtn.disabled = false;
                     submitBtnText.textContent = "Submit inquiry";

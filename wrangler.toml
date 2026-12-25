@@ -1,0 +1,8 @@
+name = "starlitic"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "starlitic-leads-db"
+database_id = "58170656-4200-441a-8181-3ce3ebcfa466"
