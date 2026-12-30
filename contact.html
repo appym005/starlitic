@@ -108,39 +108,12 @@
                         </div>
                         <div>
                             <span class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Physical Nodes</span>
-                            <div class="mt-1 space-y-3 font-body">
-                                <div>
-                                    <h3 class="font-headline font-bold text-on-surface text-base">Canada</h3>
-                                    <p class="text-xs text-on-surface-variant">Strategic operations, client relations &amp; creative direction</p>
-                                </div>
+                            <div class="mt-2 space-y-2 font-body">
+                                <h3 class="font-headline font-bold text-on-surface text-base">Canada</h3>
                                 <div class="border-t border-outline-variant/30 pt-2">
-                                    <h3 class="font-headline font-bold text-on-surface text-base">Lucknow, India</h3>
-                                    <p class="text-xs text-on-surface-variant">Core systems architecture, 3D labs &amp; engineering hub</p>
+                                    <h3 class="font-headline font-bold text-on-surface text-base">India</h3>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Terminal Simulation Panel -->
-                <div class="bg-surface-container rounded-xl border border-outline-variant/30 overflow-hidden font-label text-xs shadow-lg">
-                    <div class="bg-surface-container-high px-4 py-2 border-b border-outline-variant/30 flex justify-between items-center text-on-surface-variant">
-                        <span>starlitic-net-daemon.sh</span>
-                        <div class="flex gap-1">
-                            <span class="w-2.5 h-2.5 rounded-full bg-error opacity-70"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-primary opacity-70"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-secondary opacity-70"></span>
-                        </div>
-                    </div>
-                    <div class="p-4 space-y-1 text-on-surface-variant leading-relaxed select-none">
-                        <p class="text-primary font-bold">system@starlitic:~$ status --nodes</p>
-                        <p class="text-on-surface-variant">Checking connection to regional nodes...</p>
-                        <p class="text-secondary-text font-bold">Node [Canada_W] : ONLINE (12.4ms)</p>
-                        <p class="text-secondary-text font-bold">Node [India_N]  : ONLINE (89.1ms)</p>
-                        <p class="text-on-surface-variant">All transmission channels clear.</p>
-                        <div class="flex items-center gap-1.5 mt-2">
-                            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-                            <span class="text-primary uppercase tracking-wider font-bold text-[10px]">Awaiting secure input...</span>
                         </div>
                     </div>
                 </div>
@@ -197,11 +170,12 @@
                             <label for="service">Service required <span class="text-primary" aria-hidden="true">*</span></label>
                             <select id="service" name="service" required aria-describedby="service-error">
                                 <option value="">Select a service</option>
-                                <option value="Game Development">Game Development</option>
-                                <option value="AR / VR / XR">AR / VR / XR</option>
-                                <option value="App Development">App Development</option>
                                 <option value="Web Development">Web Development</option>
+                                <option value="AR / VR / XR">AR / VR / XR</option>
                                 <option value="3D &amp; Animation">3D &amp; Animation</option>
+                                <option value="Game Development">Game Development</option>
+                                <option value="AI &amp; Automation">AI &amp; Automation</option>
+                                <option value="App Development">App Development</option>
                                 <option value="Simulation &amp; Digital Twins">Simulation &amp; Digital Twins</option>
                             </select>
                             <p id="service-error" class="field-error hidden"></p>
@@ -275,10 +249,10 @@
     <div>
       <h4 class="font-label text-sm text-on-surface uppercase tracking-wider mb-4">Capabilities</h4>
       <ul class="space-y-2">
-        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="ar-vr.html">AR / VR / XR</a></li>
-        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="game-development.html">Game Development</a></li>
-        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="3d.html">3D &amp; Animation</a></li>
         <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="web-development.html">Web Development</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="ar-vr.html">AR / VR / XR</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="3d.html">3D &amp; Animation</a></li>
+        <li><a class="inline-flex items-center min-h-[36px] text-on-surface-variant hover:text-primary transition-colors no-underline" href="game-development.html">Game Development</a></li>
       </ul>
     </div>
     <div>
@@ -288,6 +262,11 @@
           <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Email</span>
           <a class="hover:text-primary transition-colors" href="mailto:Admin@starliticstudio.com">Admin@starliticstudio.com</a>
           <a class="hover:text-primary transition-colors" href="mailto:Shivani@starliticstudio.com">Shivani@starliticstudio.com</a>
+        </li>
+        <li class="flex flex-col">
+          <span class="text-on-surface text-xs font-semibold uppercase tracking-wider mb-1">Locations</span>
+          <span>Canada</span>
+          <span class="mt-1">India</span>
         </li>
       </ul>
     </div>
